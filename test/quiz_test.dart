@@ -16,9 +16,11 @@ main() {
 
   late Quiz quiz;
   late Player p1, p2;
+  late Submission submission;
 
   setUp(() {
-    quiz = Quiz(questions: [q1, q2]);
+    submission = Submission();
+    quiz = Quiz(questions: [q1, q2], submission: submission);
     p1 = Player(name: "nika");
     p2 = Player(name: "alyce");
   });
@@ -95,11 +97,11 @@ main() {
         p3.addAnswer(Answer(question: q1, answerChoice: "Phnom penh"));
         p3.addAnswer(Answer(question: q2, answerChoice: "5"));
 
-        quiz.addPlayer(p1);
-        quiz.addPlayer(p2);
-        quiz.addPlayer(p3);
+        submission.addPlayer(p1);
+        submission.addPlayer(p2);
+        submission.addPlayer(p3);
 
-        int allPlayers = quiz.players.length;
+        int allPlayers = submission.players.length;
 
         expect(allPlayers, equals(2));
       });

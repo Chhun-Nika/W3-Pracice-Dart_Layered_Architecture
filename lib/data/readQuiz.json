@@ -25,46 +25,49 @@
     "point": 20
    }
   ],
-  "players": [
-   {
-    "id": "p-1",
-    "name": "nika",
-    "answers": [
-     {
-      "id": "a-1",
-      "questions_id": "q-1",
-      "answerChoice": "Paris"
-     },
-     {
-      "id": "a-2",
-      "questions_id": "q-2",
-      "answerChoice": "4"
-     }
-    ]
-   },
-   {
-    "id": "p-2",
-    "name": "alyce",
-    "answers": [
-     {
-      "id": "a-3",
-      "questions_id": "q-1",
-      "answerChoice": "Rome"
-     },
-     {
-      "id": "a-4",
-      "questions_id": "q-2",
-      "answerChoice": "4"
-     }
-    ]
-   }
-  ]
+  "submission": {
+   "id": "sub-1",
+   "players": [
+    {
+     "id": "p-1",
+     "name": "nika",
+     "answers": [
+      {
+       "id": "a-1",
+       "questions_id": "q-1",
+       "answerChoice": "Paris"
+      },
+      {
+       "id": "a-2",
+       "questions_id": "q-2",
+       "answerChoice": "4"
+      }
+     ]
+    },
+    {
+     "id": "p-2",
+     "name": "alyce",
+     "answers": [
+      {
+       "id": "a-3",
+       "questions_id": "q-1",
+       "answerChoice": "Rome"
+      },
+      {
+       "id": "a-4",
+       "questions_id": "q-2",
+       "answerChoice": "4"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
-  "quiz_id": "bab93f6b-46a1-4816-8065-5d48b51fe714",
+  "quiz_id": "485a163e-75a6-4bc8-984d-71946437c2cd",
   "questions": [
    {
-    "id": "ecf0586e-ac87-4d0b-a667-68058b00d115",
+    "id": "ab5ace82-e069-4c3f-8664-af183b0e4cb1",
     "title": "Capital of Italy?",
     "choices": [
      "Paris",
@@ -75,7 +78,7 @@
     "point": 10
    },
    {
-    "id": "4318718a-253e-4555-9ccd-8c47eaef9d1b",
+    "id": "0ad2a552-1466-48a0-a461-28a1d0149a4e",
     "title": "2 - 2 = ?",
     "choices": [
      "0",
@@ -86,23 +89,26 @@
     "point": 20
    }
   ],
-  "players": [
-   {
-    "id": "eb520feb-047b-4525-af47-7393d7e754dd",
-    "name": "nika",
-    "answers": [
-     {
-      "id": "eeb06068-638b-4dbe-9e71-3a9f59dcf4cd",
-      "questions_id": "ecf0586e-ac87-4d0b-a667-68058b00d115",
-      "answerChoice": "London"
-     },
-     {
-      "id": "bfdc5b06-ffdc-464e-9519-b57609883863",
-      "questions_id": "4318718a-253e-4555-9ccd-8c47eaef9d1b",
-      "answerChoice": "0"
-     }
-    ]
-   }
-  ]
+  "submission": {
+   "id": "856c1341-3053-459c-9b9d-29116b86c28a",
+   "players": [
+    {
+     "id": "ba15d4de-0c8f-4c69-ba8b-26d04fd1c683",
+     "name": "nika",
+     "answers": [
+      {
+       "id": "f1312303-b9f6-4776-976f-6ba33ac69a8f",
+       "questions_id": "ab5ace82-e069-4c3f-8664-af183b0e4cb1",
+       "answerChoice": "London"
+      },
+      {
+       "id": "08a14e44-4f1e-49b4-9620-97f6865b2fb3",
+       "questions_id": "0ad2a552-1466-48a0-a461-28a1d0149a4e",
+       "answerChoice": "0"
+      }
+     ]
+    }
+   ]
+  }
  }
 ]

@@ -6,8 +6,9 @@ import '../domain/quiz.dart';
 class QuizConsole {
   // Quiz quiz;
   Quiz quiz;
+  Submission submission;
 
-  QuizConsole({required this.quiz});
+  QuizConsole({required this.quiz, required this.submission});
   String filePath =
       "/Users/nikachhun/Documents/Uni/Year_3/Mobile_Development/Learning/W3-LayeredArchitecture/lab/1 - START CODE 3/lib/data/readQuiz.json";
 
@@ -45,14 +46,14 @@ class QuizConsole {
         }
         print('');
       }
-      quiz.addPlayer(player);
+      submission.addPlayer(player);
 
       print("${playerName}, your score in percentage: ${player.getScoreInPercentage()} %");
       print("${playerName}, your score in points: ${player.getScoreInPercentage()} points");
 
     } while (true);
 
-    quiz.displayResult();
+    submission.displayResult();
 
     QuizRepository test = QuizRepository(filePath);
     test.writeQuiz(quiz);

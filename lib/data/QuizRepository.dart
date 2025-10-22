@@ -27,27 +27,45 @@ class QuizRepository {
               point: q['point']);
         }).toList();
 
+        var submissionJson = quizJson['submission'];
+        Submission submission = Submission(id: submissionJson['id']);
         // create an instance of quiz and add the questions
-        Quiz quiz = Quiz(id: quiz_id, questions: questions);
+        Quiz quiz = Quiz(id: quiz_id, questions: questions, submission: submission);
 
-        var playersJson = quizJson['players'] as List;
-        // get player, and each player get their answers
-        var players = playersJson.map((p) {
-          var answersJson = p['answers'] as List;
-          var answers = answersJson.map((a) {
+        var playerJson = submissionJson['players'] as List;
+        var players = playerJson.map((p) {
+          var answerJson = p['answers'] as List;
+          var answers = answerJson.map((a) {
             var question = quiz.getQuestionById(a['questions_id']);
             return Answer(
-                id: a['id'],
-                question: question,
-                answerChoice: a['answerChoice']);
+              id: a['id'], 
+              question: question, 
+              answerChoice: a['answerChoice']);
           }).toList();
           Player player = Player(id: p['id'], name: p['name']);
           player.answers = answers;
           return player;
         }).toList();
-
-        quiz.players = players;
+        submission.players = players;
         return quiz;
+        // var playersJson = quizJson['players'] as List;
+        // // get player, and each player get their answers
+        // var players = playersJson.map((p) {
+        //   var answersJson = p['answers'] as List;
+        //   var answers = answersJson.map((a) {
+        //     var question = quiz.getQuestionById(a['questions_id']);
+        //     return Answer(
+        //         id: a['id'],
+        //         question: question,
+        //         answerChoice: a['answerChoice']);
+        //   }).toList();
+        //   Player player = Player(id: p['id'], name: p['name']);
+        //   player.answers = answers;
+        //   return player;
+        // }).toList();
+
+        // quiz.players = players;
+        // return quiz;
       }
     }
 

@@ -28,9 +28,9 @@ void main() {
         goodChoice: "0",
         point: 20),
   ];
-
-  Quiz quiz = Quiz(questions: questions);
-  QuizConsole console = QuizConsole(quiz: quiz);
+  Submission submission = Submission();
+  Quiz quiz = Quiz(questions: questions, submission: submission);
+  QuizConsole console = QuizConsole(quiz: quiz, submission: submission);
 
   console.startQuiz();
 }
