@@ -1,0 +1,108 @@
+[
+ {
+  "quiz_id": "qz-1",
+  "questions": [
+   {
+    "id": "q-1",
+    "title": "Capital of France?",
+    "choices": [
+     "Paris",
+     "London",
+     "Rome"
+    ],
+    "goodChoice": "Paris",
+    "point": 10
+   },
+   {
+    "id": "q-2",
+    "title": "2 + 2?",
+    "choices": [
+     "3",
+     "4",
+     "5"
+    ],
+    "goodChoice": "4",
+    "point": 20
+   }
+  ],
+  "players": [
+   {
+    "id": "p-1",
+    "name": "nika",
+    "answers": [
+     {
+      "id": "a-1",
+      "questions_id": "q-1",
+      "answerChoice": "Paris"
+     },
+     {
+      "id": "a-2",
+      "questions_id": "q-2",
+      "answerChoice": "4"
+     }
+    ]
+   },
+   {
+    "id": "p-2",
+    "name": "alyce",
+    "answers": [
+     {
+      "id": "a-3",
+      "questions_id": "q-1",
+      "answerChoice": "Rome"
+     },
+     {
+      "id": "a-4",
+      "questions_id": "q-2",
+      "answerChoice": "4"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "quiz_id": "bab93f6b-46a1-4816-8065-5d48b51fe714",
+  "questions": [
+   {
+    "id": "ecf0586e-ac87-4d0b-a667-68058b00d115",
+    "title": "Capital of Italy?",
+    "choices": [
+     "Paris",
+     "London",
+     "Rome"
+    ],
+    "goodChoice": "Rome",
+    "point": 10
+   },
+   {
+    "id": "4318718a-253e-4555-9ccd-8c47eaef9d1b",
+    "title": "2 - 2 = ?",
+    "choices": [
+     "0",
+     "4",
+     "5"
+    ],
+    "goodChoice": "0",
+    "point": 20
+   }
+  ],
+  "players": [
+   {
+    "id": "eb520feb-047b-4525-af47-7393d7e754dd",
+    "name": "nika",
+    "answers": [
+     {
+      "id": "eeb06068-638b-4dbe-9e71-3a9f59dcf4cd",
+      "questions_id": "ecf0586e-ac87-4d0b-a667-68058b00d115",
+      "answerChoice": "London"
+     },
+     {
+      "id": "bfdc5b06-ffdc-464e-9519-b57609883863",
+      "questions_id": "4318718a-253e-4555-9ccd-8c47eaef9d1b",
+      "answerChoice": "0"
+     }
+    ]
+   }
+  ]
+ }
+]
