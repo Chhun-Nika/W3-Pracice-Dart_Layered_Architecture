@@ -39,7 +39,7 @@ class QuizConsole {
 
         // Check for null input
         if (userInput != null && userInput.isNotEmpty) {
-          Answer answer = Answer(question: question, answerChoice: userInput);
+          Answer answer = Answer(question_id: question.id, answerChoice: userInput);
           player.addAnswer(answer);
         } else {
           print('No answer entered. Skipping question.');
@@ -48,12 +48,12 @@ class QuizConsole {
       }
       submission.addPlayer(player);
 
-      print("${playerName}, your score in percentage: ${player.getScoreInPercentage()} %");
-      print("${playerName}, your score in points: ${player.getScoreInPercentage()} points");
+      print("${playerName}, your score in percentage: ${player.getScoreInPercentage(quiz)} %");
+      print("${playerName}, your score in points: ${player.getScoreInPercentage(quiz)} points");
 
     } while (true);
 
-    submission.displayResult();
+    submission.displayResult(quiz);
 
     QuizRepository test = QuizRepository(filePath);
     test.writeQuiz(quiz);

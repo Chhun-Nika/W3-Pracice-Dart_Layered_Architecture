@@ -3,7 +3,7 @@ import 'package:uuid/uuid.dart';
 var uuid = Uuid();
 
 class Question {
-  final String question_id;
+  final String id;
   final String title;
   final List<String> choices;
   final String goodChoice;
@@ -15,10 +15,10 @@ class Question {
     required this.choices,
     required this.goodChoice,
     required this.point,
-  }) : question_id = id ?? uuid.v4();
+  }) : id = id ?? uuid.v4();
 
   Map<String, dynamic> toJson() => {
-        "id": question_id,
+        "id": id,
         "title": title,
         "choices": choices,
         "goodChoice": goodChoice,
@@ -27,22 +27,21 @@ class Question {
 }
 
 class Answer {
-  final String answer_id;
-  final Question question;
+  final String id;
+  // final Question question;
+  final String question_id;
   final String answerChoice;
 
-  Answer({String? id, required this.question, required this.answerChoice})
-      : this.answer_id = id ?? uuid.v4();
+  Answer({String? id, required this.question_id, required this.answerChoice})
+      : this.id = id ?? uuid.v4();
 
-  bool isGood() {
+  bool isGood(Quiz quiz) {
+    var question = quiz.getQuestionById(question_id);
     return this.answerChoice == question.goodChoice;
   }
 
-  Map<String, dynamic> toJson() => {
-        "id": answer_id,
-        "questions_id": question.question_id,
-        "answerChoice": answerChoice
-      };
+  Map<String, dynamic> toJson() =>
+      {"id": id, "questions_id": question_id, "answerChoice": answerChoice};
 }
 
 class Quiz {
@@ -55,22 +54,22 @@ class Quiz {
 
   // getter for getting question and answer by id
   Question getQuestionById(String id) =>
-      questions.firstWhere((question) => question.question_id == id);
+      questions.firstWhere((question) => question.id == id);
 
   Answer getAnswerById(String id, Player player) =>
-      player.answers.firstWhere((answer) => answer.answer_id == id);
+      player.answers.firstWhere((answer) => answer.id == id);
 
   Map<String, dynamic> toJson() => {
         "quiz_id": quiz_id,
         "questions": questions.map((q) => q.toJson()).toList(),
-        "submission" : submission.toJson()
+        "submission": submission.toJson()
       };
 
-  void displayQuizFromJson() {
+  void displayQuiz() {
     print("Quiz: ${quiz_id}");
     for (var i = 0; i < questions.length; i++) {
       print(
-          "  - Question ${i + 1} (id: ${questions[i].question_id}) - (${questions[i].point} points)");
+          "  - Question ${i + 1} (id: ${questions[i].id}) - (${questions[i].point} points)");
       print("\tchoices: ${questions[i].choices}");
       print("\t*** good choice: ${questions[i].goodChoice}");
     }
@@ -80,13 +79,15 @@ class Quiz {
       print("- Player ${i + 1} : id - ${submission.players[i].playerId}");
       print("  name: ${submission.players[i].name}");
       print("  answers: ");
-      for (var j = 0; j < submission.players[i].answers.length; j++) {
-        print("\t> question: ${submission.players[i].answers[j].question.title}");
-        print("\t  player choice: ${submission.players[i].answers[j].answerChoice}");
+      for (var a in submission.players[i].answers) {
+        var question = getQuestionById(a.question_id);
+        print("\t> question: ${question.title}");
+        print("\t  player choice: ${a.answerChoice}");
       }
       print(
-          "  Score in points: ${submission.players[i].getScoreInPoints().toString()} points");
-      print("  Score in percentage: ${submission.players[i].getScoreInPercentage()} %\n");
+          "  Score in points: ${submission.players[i].getScoreInPoints(this)} points");
+      print(
+          "  Score in percentage: ${submission.players[i].getScoreInPercentage(this)} %\n");
     }
   }
 }
@@ -102,22 +103,22 @@ class Player {
     this.answers.add(asnwer);
   }
 
-  int getScoreInPoints() {
+  int getScoreInPoints(Quiz quiz) {
     int totalScore = 0;
     for (Answer answer in answers) {
-      if (answer.isGood()) {
-        totalScore += answer.question.point;
+      if (answer.isGood(quiz)) {
+        totalScore += quiz.getQuestionById(answer.question_id).point;
       }
     }
     return totalScore;
   }
 
-  int getScoreInPercentage() {
+  int getScoreInPercentage(Quiz quiz) {
     int totalSCore = 0;
     for (Answer answer in answers) {
-      totalSCore += answer.question.point;
+      totalSCore += quiz.getQuestionById(answer.question_id).point;
     }
-    return ((getScoreInPoints() / totalSCore) * 100).toInt();
+    return ((getScoreInPoints(quiz) / totalSCore) * 100).toInt();
   }
 
   Map<String, dynamic> toJson() => {
@@ -143,17 +144,15 @@ class Submission {
     }
   }
 
-  void displayResult () {
+  void displayResult(Quiz quiz) {
     for (var p in players) {
-      print("${p.name}, your score in percentage: ${p.getScoreInPercentage()} %");
-      print("${p.name}, your score in points: ${p.getScoreInPercentage()} points");
+      print(
+          "${p.name}, your score in percentage: ${p.getScoreInPercentage(quiz)} %");
+      print(
+          "${p.name}, your score in points: ${p.getScoreInPercentage(quiz)} points");
     }
   }
 
-  Map<String, dynamic> toJson () => {
-    "id" : submission_id,
-    "players" : players.map((p) => p.toJson()).toList()
-  };
-
-
+  Map<String, dynamic> toJson() =>
+      {"id": submission_id, "players": players.map((p) => p.toJson()).toList()};
 }

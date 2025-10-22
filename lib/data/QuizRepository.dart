@@ -36,10 +36,10 @@ class QuizRepository {
         var players = playerJson.map((p) {
           var answerJson = p['answers'] as List;
           var answers = answerJson.map((a) {
-            var question = quiz.getQuestionById(a['questions_id']);
+            // var question = quiz.getQuestionById(a['questions_id']);
             return Answer(
               id: a['id'], 
-              question: question, 
+              question_id: a['questions_id'], 
               answerChoice: a['answerChoice']);
           }).toList();
           Player player = Player(id: p['id'], name: p['name']);

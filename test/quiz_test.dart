@@ -70,32 +70,32 @@ main() {
     group("Multiplayer", () {
       test('calculates correct scores for two players with different answers', () {
         // Do something
-        p1.addAnswer(Answer(question: q1, answerChoice: "Paris"));
-        p1.addAnswer(Answer(question: q2, answerChoice: "5"));
+        p1.addAnswer(Answer(question_id: q1.id, answerChoice: "Paris"));
+        p1.addAnswer(Answer(question_id: q2.id, answerChoice: "5"));
 
-        p2.addAnswer(Answer(question: q1, answerChoice: "Phnom penh"));
-        p2.addAnswer(Answer(question: q2, answerChoice: "5"));
+        p2.addAnswer(Answer(question_id: q1.id, answerChoice: "Phnom penh"));
+        p2.addAnswer(Answer(question_id: q2.id, answerChoice: "5"));
 
 
         // Check something
-        expect(p1.getScoreInPoints(), equals(30));
-        expect(p1.getScoreInPercentage(), equals(100));
+        expect(p1.getScoreInPoints(quiz), equals(30));
+        expect(p1.getScoreInPercentage(quiz), equals(100));
 
-        expect(p2.getScoreInPoints(), equals(20));
-        expect(p2.getScoreInPercentage(), equals(66));
+        expect(p2.getScoreInPoints(quiz), equals(20));
+        expect(p2.getScoreInPercentage(quiz), equals(66));
       });
 
       test('Duplicated player', () {
         // Do something
         Player p3 = Player(name: "nika");
-        p1.addAnswer(Answer(question: q1, answerChoice: "Paris"));
-        p1.addAnswer(Answer(question: q2, answerChoice: "5"));
+        p1.addAnswer(Answer(question_id: q1.id, answerChoice: "Paris"));
+        p1.addAnswer(Answer(question_id: q2.id, answerChoice: "5"));
 
-        p2.addAnswer(Answer(question: q1, answerChoice: "Phnom penh"));
-        p2.addAnswer(Answer(question: q2, answerChoice: "5"));
+        p2.addAnswer(Answer(question_id: q1.id, answerChoice: "Phnom penh"));
+        p2.addAnswer(Answer(question_id: q2.id, answerChoice: "5"));
 
-        p3.addAnswer(Answer(question: q1, answerChoice: "Phnom penh"));
-        p3.addAnswer(Answer(question: q2, answerChoice: "5"));
+        p3.addAnswer(Answer(question_id: q1.id, answerChoice: "Phnom penh"));
+        p3.addAnswer(Answer(question_id: q2.id, answerChoice: "5"));
 
         submission.addPlayer(p1);
         submission.addPlayer(p2);

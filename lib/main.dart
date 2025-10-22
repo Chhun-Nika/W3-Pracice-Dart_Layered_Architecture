@@ -10,7 +10,7 @@ void main() {
   QuizRepository test = QuizRepository(filePath);
   try {
     Quiz quiz = test.readQuiz("qz-1");
-    quiz.displayQuizFromJson();
+    quiz.displayQuiz();
   } catch (e) {
     print(e);
   }
